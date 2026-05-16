@@ -1,0 +1,43 @@
+-<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Water Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ለሎጊን ገጽ ብቻ የሚሆን ተጨማሪ ስታይል */
+        .auth-container { max-width: 400px; margin: 100px auto; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; }
+        .auth-container input { width: 90%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; }
+        .auth-btn { width: 95%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        .auth-btn:hover { background: #0056b3; }
+        .toggle-link { margin-top: 15px; display: block; color: #007bff; cursor: pointer; text-decoration: none; }
+        .error-msg { color: red; font-size: 14px; margin-bottom: 10px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="auth-container" id="login-box">
+        <h2>እንኳን ደህና መጡ! 💧</h2>
+        <p>ለመቀጠል አካውንትዎ ውስጥ ይግቡ</p>
+        <div id="login-error" class="error-msg"></div>
+        <input type="email" id="login-email" placeholder="ኢሜይል (Email)">
+        <input type="password" id="login-password" placeholder="ሚስጥራዊ ቁጥር (Password)">
+        <button class="auth-btn" onclick="login()">ግባ (Login)</button>
+        <a class="toggle-link" onclick="toggleAuth()">አዲስ አካውንት ለመፍጠር (Register)</a>
+    </div>
+
+    <div class="auth-container" id="register-box" style="display: none;">
+        <h2>አዲስ አካውንት ይፍጠሩ</h2>
+        <p>መረጃዎን በትክክል ያስገቡ</p>
+        <div id="reg-error" class="error-msg"></div>
+        <input type="text" id="reg-name" placeholder="ሙሉ ስም">
+        <input type="email" id="reg-email" placeholder="ኢሜይል">
+        <input type="password" id="reg-password" placeholder="ሚስጥራዊ ቁጥር">
+        <button class="auth-btn" onclick="register()">ተመዝገብ (Register)</button>
+        <a class="toggle-link" onclick="toggleAuth()">ቀድሞ አካውንት ካለዎት (Login)</a>
+    </div>
+
+   
+    <script src="script.js"></script>
+</body>
+</html>

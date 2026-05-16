@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HydroOS Site</title>
+    <link rel="stylesheet" href="/public/CSS/login.css">
+    <style>
+        /* ገጹን ለሁለት ለመክፈል የሚረዱ CSS */
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 85vh;
+            gap: 60px;
+            padding: 20px;
+            flex-wrap: wrap; 
+        }
+
+        .info-section {
+            max-width: 500px;
+            color: #333;
+        }
+
+        .info-section h1 {
+            color: #007bff;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .info-section p {
+            line-height: 1.8;
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+        }
+
+        .form-section {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .features-list {
+            margin-top: 25px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .features-list li::before {
+            content: "💧";
+            margin-right: 12px;
+        }
+
+        @media (max-width: 992px) {
+            .main-container { flex-direction: column; text-align: center; gap: 30px; }
+            .features-list li { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <nav class="gap-2">
+        <div class="logo">HydroOS</div>
+        <ul class="nav-links">
+            <li><button onclick="goToAdmin()" class="admin-nav-btn">Admin</button></li>
+            <li><button onclick="logout()" class="logout-btn">Logout</button></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="main-container">
+
+    <div class="info-section">
+        <h1>Welcome to HydroOS</h1>
+        <p>
+            <strong>HydroOS</strong> is an innovative Smart Water Monitoring platform designed to bridge the gap between 
+            <strong>Water Engineering</strong> and <strong>Software Technology</strong>. 
+        </p>
+        <p>
+            Developed to ensure clean water access and efficient resource management, 
+            our system provides real-time data tracking for university communities.
+        </p>
+        
+        <ul class="features-list">
+            <li>Real-time Water Quality Monitoring</li>
+            <li>Automated Alert Systems</li>
+            <li>Secure Payment Tracking</li>
+            <li>Smart Resource Dashboard</li>
+        </ul>
+        
+        <p style="margin-top: 25px; font-style: italic; color: #555; border-left: 4px solid #007bff; padding-left: 15px;">
+            "Engineering a sustainable future through smart digital solutions."
+        </p>
+    </div>
+
+    <div class="form-section">
+        <div class="form">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="/images/mollaspacial2.png" class="headerimg1" alt="Logo" style="max-width: 140px;">
+            </div>
+            <h2 style="text-align: center; margin-bottom: 25px; color: #333;">Login</h2>
+
+            <input type="email" id="loginEmail" placeholder="Email" required 
+                   style="width: 100%; margin-bottom: 15px; padding: 12px; border-radius: 8px; border: 1px solid #ddd; outline: none;">
+            
+            <input type="password" id="loginPassword" placeholder="Password" required 
+                   style="width: 100%; margin-bottom: 15px; padding: 12px; border-radius: 8px; border: 1px solid #ddd; outline: none;">
+
+            <button onclick="login()" 
+                    style="width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: bold; transition: 0.3s;">
+                Login
+            </button>
+            
+            <p style="text-align: center; margin-top: 15px;">
+                <a href="forget.html" style="text-decoration: none; color: #007bff; font-size: 0.9rem;">Forgot Password?</a>
+            </p>
+
+            <hr style="margin: 25px 0; border: 0; border-top: 1px solid #eee;">
+            
+            <h3 style="text-align: center; font-size: 0.9rem; color: #888; margin-bottom: 15px;">Login with</h3>
+            <div style="display: flex; gap: 10px;">
+                <button class="social google" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; background: white; cursor: pointer;">Google</button>
+                <button class="social facebook" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; background: white; cursor: pointer;">Facebook</button>
+            </div>
+
+            <p style="text-align: center; margin-top: 25px; font-size: 0.95rem;">
+                No account? <a href="register.html" style="color: #007bff; font-weight: bold; text-decoration: none;">Register</a>
+            </p>
+        </div>
+    </div>
+
+</main>
+
+<script src="JS/general.js"></script>
+</body>
+</html>

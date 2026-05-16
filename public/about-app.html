@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="am">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Water Monitor - Home</title>
+    <link rel="stylesheet" href="/public/about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo">Smart Water Monitor</div>
+        <nav>
+            <a href="about-app.html" id="nav-home">Home</a>
+            <a href="https://www.Ahadu_Tech_Academy.com" target="_blank" id="academy-btn" class="academy-btn">Ahadu Tech Academy</a>
+        </nav>
+        <div class="lang-switch">
+            <button onclick="changeLang('am')">አማርኛ</button>
+            <button onclick="changeLang('en')">English</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 id="app-title">ስለ Smart Water Monitor</h1>
+
+        <div class="app-card">
+            <h3 id="how-it-works-title">ሲስተሙ እንዴት ይሰራል?</h3>
+            <p id="app-intro">ይህ ሲስተም የውሃ ማጠራቀሚያ ታንከሮችን መጠን በዘመናዊ መንገድ ለመቆጣጠር ታስቦ የተሰራ ነው። ሲስተሙ ሶስት ዋና ዋና ክፍሎች አሉት፦</p>
+
+            <ul class="feature-list">
+                <li><strong>Hardware:</strong> <span id="hw-desc">በታንከሩ አናት ላይ የሚገጠመው Ultrasonic Sensor የውሃውን ርቀት ይለካል።</span></li>
+                <li><strong>Server:</strong> <span id="srv-desc">ESP32 መረጃውን በ Wi-Fi አማካኝነት ለ Node.js ሰርቨር ይልካል።</span></li>
+                <li><strong>Web Dashboard:</strong> <span id="web-desc-list">ተጠቃሚው በየትኛውም ቦታ ሆኖ በድረ-ገጹ ላይ የውሃውን መጠን በፐርሰንት (%) ያያል።</span></li>
+            </ul>
+        </div>
+
+        <div class="services-section">
+            <h3 id="services-title">የአገልግሎት ዝርዝር እና ክፍያ</h3>
+            <div class="services-grid">
+
+                <div id="paymentModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; overflow-y: auto;">
+                    <div style="background:#1a1a1a; width:90%; max-width:400px; margin:50px auto; padding:25px; border-radius:15px; text-align:center; color:white; border:1px solid #007bff; position: relative;">
+                        <span onclick="closeModal()" style="position:absolute; right:15px; top:10px; font-size:25px; cursor:pointer;">&times;</span>
+                        
+                        <h3 id="pay-modal-title">የክፍያ መረጃ</h3>
+                        <p id="pay-modal-desc" style="font-size: 0.9em; color: #ccc;">እባክዎ ከታች ባሉት አካውንቶች ክፍያ ፈጽመው ደረሰኙን ይላኩ።</p>
+                        
+                        <div style="background:#222; padding:15px; border-radius:8px; margin:15px 0; text-align:left; border-left: 4px solid #007bff;">
+                            <p><strong>CBE:</strong> 100012345678 (Molla D.)</p>
+                            <p><strong>Telebirr:</strong> 0937100547 (Molla D.)</p>
+                        </div>
+
+                        <form id="receiptForm" onsubmit="handleReceiptSubmit(event)">
+                            <div style="margin-bottom: 15px; text-align: left;">
+                                <label id="upload-label" style="display:block; margin-bottom:5px;">የደረሰኝ ፎቶ (Screenshot)፦</label>
+                                <input type="file" id="receiptFile" accept="image/*" required style="width:100%; padding:10px; background:#333; border:none; color:white;">
+                            </div>
+                            <input type="hidden" id="selectedService">
+                            <button type="submit" class="pay-btn" style="width:100%; padding:12px; font-size:16px;">ደረሰኝ ላክ</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-tint"></i>
+                    <h4 id="ta-title">Tanker Amount Monitor</h4>
+                    <p id="ta-desc">የታንከርዎን የውሃ መጠን በማንኛውም ቦታ ሆነው ለመቆጣጠር።</p>
+                    <span class="price">100 ETB</span>
+                    <button onclick="openPaymentModal('tanker')" class="pay-btn" id="pay-btn-1">አሁኑኑ ይክፈሉ</button>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-vial"></i>
+                    <h4 id="qu-title">Water Quality</h4>
+                    <p id="qu-desc">የውሃውን ንጽህና፣ ፒኤች (pH) እና የባክቴሪያ መኖርን ለመለየት።</p>
+                    <span class="price">250 ETB</span>
+                    <button onclick="openPaymentModal('quality')" class="pay-btn" id="pay-btn-2">አሁኑኑ ይክፈሉ</button>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-seedling"></i>
+                    <h4 id="irr-title">Irrigation Soil Moisture</h4>
+                    <p id="irr-desc">የአፈርን እርጥበት በመለካት ለመስኖ እርሻዎ ተገቢውን ውሃ በሰዓቱ ለመስጠት።</p>
+                    <span class="price">300 ETB</span>
+                    <button onclick="openPaymentModal('irrigation')" class="pay-btn" id="pay-btn-3">አሁኑኑ ይክፈሉ</button>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-water"></i>
+                    <h4 id="gr-title">Ground Water Level</h4>
+                    <p id="gr-desc">የከርሰ ምድር ውሃ ሲያልቅ ፓምፑ እንዳይቃጠል በራሱ እንዲያቆም የሚያደርግ።</p>
+                    <span class="price">400 ETB</span>
+                    <button onclick="openPaymentModal('groundwater')" class="pay-btn" id="pay-btn-4">አሁኑኑ ይክፈሉ</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card" style="margin-top: 30px; width: 100%; max-width: 100%;">
+            <i class="fas fa-laptop-code"></i>
+            <h4 id="tr-title">Web Trainings</h4>
+            <p id="tr-desc">ሁሉንም የዌብሳይት አጠቃቀም እና የቴክኖሎጂ ስልጠና ቪዲዮዎች እዚህ ያገኛሉ።</p>
+            <span class="price">Free / Premium</span>
+            <button onclick="window.location.href='trainings.html'" id="tr-btn">ስልጠናዎችን እይ</button>
+        </div>
+
+        <h3 id="web-title">የድረ-ገጹ (Web) ልዩ ባህሪያት</h3>
+        <div class="grid-container">
+            <div class="feature-box">
+                <h4 id="feat-1-h">Real-time Update</h4>
+                <p id="feat-1-p">መረጃው በቅጽበት (ያለ Refresh) ይቀየራል።</p>
+            </div>
+            <div class="feature-box">
+                <h4 id="feat-2-h">Excel Reports</h4>
+                <p id="feat-2-p">የውሃ ፍጆታ ታሪክን በ Excel ማውረድ ይቻላል።</p>
+            </div>
+            <div class="feature-box">
+                <h4 id="feat-3-h">Mobile Friendly</h4>
+                <p id="feat-3-p">በስልክም ሆነ በኮምፒውተር ለመጠቀም ይመቻል።</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p id="footer-text">© 2026 አሀዱ ቴክ አካዳሚ። መብቱ በህግ የተጠበቀ ነው።</p>
+            <div class="footer-contact">
+                <p id="phone-text">ለበለጠ መረጃ ይደውሉልን፦</p>
+                <a href="tel:+251937100547" class="phone-link">
+                    <i class="fas fa-phone-alt"></i> +251 937100547
+                </a>
+            </div>
+            <div class="social-icons">
+                <a href="about-developer.html">Know about developer.</a>
+                <a href="https://t.me/Ahadu_Tech_Academy" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://www.youtube.com/@AhaduTechAcademy" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="mailto:molla@example.com"><i class="fab fa-google"></i></a>
+                <a href="https://linkedin.com/in/molla-derbew-b94204392" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+        <div id="paymentModal" class="modal">
+    <div class="modal-content-box">
+        <span onclick="closeModal()" class="close-modal">&times;</span>
+        <h3 id="pay-modal-title">የክፍያ መረጃ</h3>
+        <p id="pay-modal-desc">እባክዎ ከታች ባሉት አካውንቶች ክፍያ ፈጽመው ደረሰኙን ይላኩ።</p>
+        
+        <div class="account-info-box">
+            <p><strong>CBE:</strong> 100012345678 (Molla D.)</p>
+            <p><strong>Telebirr:</strong> 0937100547 (Molla D.)</p>
+        </div>
+
+        <form id="receiptForm" onsubmit="handleReceiptSubmit(event)">
+            <label id="upload-label">የደረሰኝ ፎቶ (Screenshot)፦</label>
+            <input type="file" id="receiptFile" accept="image/*" required>
+            <input type="hidden" id="selectedService">
+            <button type="submit" class="submit-pay-btn">ደረሰኝ ላክ</button>
+        </form>
+    </div>
+</div>
+    </footer>
+
+    <script src="/public/about-app.js"></script>
+</body>
+</html>
